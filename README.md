@@ -75,8 +75,10 @@ The six-question minimum is a product choice, not a clinically validated accurac
 
 ## Skin lesion analysis (TrustSkin-AI)
 
+Run `git submodule update --init TrustSkin-AI` after cloning. The build reads the pinned pages directly from `TrustSkin-AI/frontend/src/main.jsx` using `frontend/trustskin-pages.js`. The adapter keeps MediMitra routing and scoped styles. On Windows run `.\run_all.ps1` after installing dependencies. Set `TRUSTSKIN_PYTHON` to the TrustSkin Python executable if it is outside `TrustSkin-AI/.venv`. Restore the matching results and sample images locally for the research pages.
+
 The same frontend also hosts the TrustSkin-AI HAM10000 skin-lesion research module at `/skin` (`/skin/analyze`, `/skin/research`, `/skin/models`, `/skin/about`). Its code lives in `frontend/src/modules/skin/`; its backend is the separate [TrustSkin-AI](https://github.com/varun010107/TrustSkin-AI) repository. Vite proxies `/api/skin/*` to that API on port 8000 (prefix stripped), while `/api/*` stays on MediMitra's API on port 8001.
 
-`run_all.sh` starts both APIs and the frontend. Set `TRUSTSKIN_DIR` if TrustSkin-AI is not checked out next to this repository, and `TRUSTSKIN_PYTHON` to the Python inside its virtual environment. TrustSkin-AI needs its trained `results/` and `outputs/` artifacts restored locally; they are not in either repository.
+`run_all.sh` starts both APIs and the frontend. Set `TRUSTSKIN_DIR` to override the bundled TrustSkin-AI backend, and `TRUSTSKIN_PYTHON` to the Python inside its virtual environment. TrustSkin-AI needs its trained `results/` and `outputs/` artifacts restored locally; they are not in either repository.
 
 The earlier tabular ML pipeline and the standalone Streamlit prototype were removed; they remain available in git history.
