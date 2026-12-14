@@ -7,6 +7,10 @@ if (!(Test-Path $python) -and !$env:TRUSTSKIN_PYTHON) {
 }
 $python = (Resolve-Path -LiteralPath $python).Path
 $medi = (Resolve-Path "$PSScriptRoot\.venv\Scripts\python.exe").Path
+# Serve the improvement-study model (ConvNeXt-Tiny) when its weights are present; otherwise the original selection.
+if (!$env:TRUSTSKIN_SELECTION -and (Test-Path (Join-Path $skin 'improve_model_selection.json')) -and (Test-Path (Join-Path $skin 'results_improve\runs\cnxt_strong\checkpoint.pth'))) {
+    $env:TRUSTSKIN_SELECTION = 'improve_model_selection.json'
+}
 $jobs = @()
 Push-Location "$PSScriptRoot\frontend"
 try {

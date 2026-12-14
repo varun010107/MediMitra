@@ -83,4 +83,6 @@ The same frontend also hosts the TrustSkin-AI HAM10000 skin-lesion research modu
 
 `run_all.sh` starts both APIs and the frontend. Set `TRUSTSKIN_DIR` to override the bundled TrustSkin-AI backend, and `TRUSTSKIN_PYTHON` to the Python inside its virtual environment. TrustSkin-AI needs its trained `results/` and `outputs/` artifacts restored locally; they are not in either repository.
 
+The skin module's selected model is ConvNeXt-Tiny from the TrustSkin-AI improvement study (HAM10000 test macro F1 0.731 on one seed, against 0.702 ± 0.034 for the earlier ResNet18). Its weights are not in git: download `cnxt_strong_checkpoint.pth` and `cnxt_strong_logits.npz` from the TrustSkin-AI release `improve-study-v1` into `TrustSkin-AI/results_improve/runs/cnxt_strong/` as `checkpoint.pth` and `logits.npz`. When they are present, `run_all.sh` and `run_all.ps1` set `TRUSTSKIN_SELECTION=improve_model_selection.json`; otherwise the original ResNet18 selection is used. The TrustSkin Python environment needs `timm`. Details are in `TrustSkin-AI/TRUSTSKIN_IMPROVEMENT_STUDY.md`.
+
 The earlier tabular ML pipeline and the standalone Streamlit prototype were removed; they remain available in git history.
