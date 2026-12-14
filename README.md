@@ -75,6 +75,8 @@ The six-question minimum is a product choice, not a clinically validated accurac
 
 ## Skin lesion analysis (TrustSkin-AI)
 
+The TrustSkin-AI submodule is pinned to [improve-study-v1](https://github.com/varun010107/TrustSkin-AI/releases/tag/improve-study-v1). After pulling, run `git submodule update --init TrustSkin-AI`. The release provides the selected 224 px ConvNeXt-Tiny checkpoint (`cnxt_strong_checkpoint.pth`), comparison files and `SHA256SUMS`. The bundled API still defaults to ResNet18. Updating the submodule alone does not activate ConvNeXt.
+
 Run `git submodule update --init TrustSkin-AI` after cloning. The build reads the pinned pages directly from `TrustSkin-AI/frontend/src/main.jsx` using `frontend/trustskin-pages.js`. The adapter keeps MediMitra routing and scoped styles. On Windows run `.\run_all.ps1` after installing dependencies. Set `TRUSTSKIN_PYTHON` to the TrustSkin Python executable if it is outside `TrustSkin-AI/.venv`. Restore the matching results and sample images locally for the research pages.
 
 The same frontend also hosts the TrustSkin-AI HAM10000 skin-lesion research module at `/skin` (`/skin/analyze`, `/skin/research`, `/skin/models`, `/skin/about`). Its code lives in `frontend/src/modules/skin/`; its backend is the separate [TrustSkin-AI](https://github.com/varun010107/TrustSkin-AI) repository. Vite proxies `/api/skin/*` to that API on port 8000 (prefix stripped), while `/api/*` stays on MediMitra's API on port 8001.
