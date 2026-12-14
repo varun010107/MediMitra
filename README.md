@@ -75,7 +75,7 @@ The six-question minimum is a product choice, not a clinically validated accurac
 
 ## Skin lesion analysis (TrustSkin-AI)
 
-The TrustSkin-AI submodule is pinned to [improve-study-v1](https://github.com/varun010107/TrustSkin-AI/releases/tag/improve-study-v1). After pulling, run `git submodule update --init TrustSkin-AI`. The release provides the selected 224 px ConvNeXt-Tiny checkpoint (`cnxt_strong_checkpoint.pth`), comparison files and `SHA256SUMS`. The bundled API still defaults to ResNet18. Updating the submodule alone does not activate ConvNeXt.
+The TrustSkin-AI submodule is pinned to its `improve-harness` branch, two commits after the [improve-study-v1](https://github.com/varun010107/TrustSkin-AI/releases/tag/improve-study-v1) release. After pulling, run `git submodule update --init TrustSkin-AI`. The release provides the selected 224 px ConvNeXt-Tiny checkpoint (`cnxt_strong_checkpoint.pth`), comparison files and `SHA256SUMS`. The bundled API serves ConvNeXt-Tiny only when those weights are in place (next paragraph); updating the submodule alone does not activate it.
 
 Run `git submodule update --init TrustSkin-AI` after cloning. The build reads the pinned pages directly from `TrustSkin-AI/frontend/src/main.jsx` using `frontend/trustskin-pages.js`. The adapter keeps MediMitra routing and scoped styles. On Windows run `.\run_all.ps1` after installing dependencies. Set `TRUSTSKIN_PYTHON` to the TrustSkin Python executable if it is outside `TrustSkin-AI/.venv`. Restore the matching results and sample images locally for the research pages.
 
