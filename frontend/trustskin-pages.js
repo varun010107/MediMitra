@@ -16,6 +16,14 @@ export default function trustSkinPages() {
       const end = entry.indexOf('function App()')
       if (start < 0 || end <= start) this.error('TrustSkin entry changed. Review the page adapter.')
       const pages = entry.slice(start, end)
+        // The study pages describe historical ResNet runs. Live labels come from the API.
+        .replace('HAM10000 · ResNet18 ·', 'HAM10000 ·')
+        .replace('names[info.data.experiment]', 'info.data.architecture_name + " · " + info.data.preprocessing.size[0] + " px"')
+        .replace('The original application model remains selected.', 'This historical comparison predates the improvement study.')
+        .replace('The service retains its existing ResNet18;', 'The active model is listed first and')
+        .replace('A ResNet18 classifier is evaluated', 'The historical study evaluated ResNet18')
+        .replace(/The application uses the lesion plain-CE checkpoint.*?selection record\./,
+          'The Models tab identifies the active classifier. The default is ConvNeXt-Tiny at 224 px from the improvement study.')
         .replaceAll('<a ', '<HLink ')
         .replaceAll('</a>', '</HLink>')
       return `

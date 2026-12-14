@@ -7,19 +7,23 @@ if (!(Test-Path $python) -and !$env:TRUSTSKIN_PYTHON) {
 }
 $python = (Resolve-Path -LiteralPath $python).Path
 $medi = (Resolve-Path "$PSScriptRoot\.venv\Scripts\python.exe").Path
-# Serve the improvement-study model (ConvNeXt-Tiny) when its weights are present; otherwise the original selection.
-if (!$env:TRUSTSKIN_SELECTION -and (Test-Path (Join-Path $skin 'improve_model_selection.json')) -and (Test-Path (Join-Path $skin 'results_improve\runs\cnxt_strong\checkpoint.pth'))) {
-    $env:TRUSTSKIN_SELECTION = 'improve_model_selection.json'
+if (!$env:TRUSTSKIN_SELECTION -or $env:TRUSTSKIN_SELECTION -eq 'improve_model_selection.json') {
+    & $python "$PSScriptRoot\skin_service\skin_assets.py"
+    if ($LASTEXITCODE) { throw 'ConvNeXt setup failed. See README.' }
 }
 $jobs = @()
 Push-Location "$PSScriptRoot\frontend"
 try {
     foreach ($service in @(@($skin,$python,8000),@($PSScriptRoot,$medi,8001))) {
         $dir,$exe,$port = $service
-        $jobs += Start-Job -ArgumentList $dir,$exe,$port -ScriptBlock {
-            param($dir,$exe,$port)
+        $jobs += Start-Job -ArgumentList $dir,$exe,$port,"$PSScriptRoot\skin_service" -ScriptBlock {
+            param($dir,$exe,$port,$adapter)
             Set-Location -LiteralPath $dir
-            & $exe -m uvicorn backend.main:app --host 127.0.0.1 --port $port
+            if ($port -eq 8000) {
+                & $exe -m uvicorn skin_api:app --app-dir $adapter --host 127.0.0.1 --port $port
+            } else {
+                & $exe -m uvicorn backend.main:app --host 127.0.0.1 --port $port
+            }
         }
     }
     foreach ($port in 8000,8001) {
